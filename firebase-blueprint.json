@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the Arunella platform (Admin, CIC, Teacher, Observer, Public).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Full name of the user" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "role": { "type": "string", "enum": ["admin", "cic", "teacher", "observer", "public"], "description": "User role" },
+        "centerId": { "type": "string", "description": "ID of the center they are associated with (if CIC)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["uid", "name", "email", "role", "createdAt"]
+    },
+    "Center": {
+      "title": "Center",
+      "description": "A school or center where classes are held.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the school/center" },
+        "location": { "type": "string", "description": "Location or district" },
+        "cicId": { "type": "string", "description": "User ID of the Center In-Charge" },
+        "schedule": { "type": "array", "items": { "type": "string" }, "description": "Days of the week classes are held (e.g., ['Saturday', 'Sunday'])" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["name", "location", "schedule", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "A student enrolled in a center.",
+      "type": "object",
+      "properties": {
+        "centerId": { "type": "string", "description": "ID of the center" },
+        "name": { "type": "string", "description": "Full name of the student" },
+        "grade": { "type": "string", "description": "Grade (e.g., '10', '11')" },
+        "accessCode": { "type": "string", "description": "Unique access code for student portal" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["centerId", "name", "grade", "accessCode", "createdAt"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Attendance record for a center on a specific date and session.",
+      "type": "object",
+      "properties": {
+        "centerId": { "type": "string", "description": "ID of the center" },
+        "date": { "type": "string", "format": "date", "description": "Date of attendance (YYYY-MM-DD)" },
+        "session": { "type": "string", "enum": ["AM", "PM"], "description": "Morning or Afternoon session" },
+        "records": { "type": "object", "description": "Map of studentId to attendance status ('present', 'absent')" },
+        "markedBy": { "type": "string", "description": "User ID of the CIC who marked it" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["centerId", "date", "session", "records", "markedBy", "createdAt"]
+    },
+    "TeacherVisit": {
+      "title": "Teacher Visit",
+      "description": "Record of a volunteer teacher visiting a center.",
+      "type": "object",
+      "properties": {
+        "centerId": { "type": "string", "description": "ID of the center" },
+        "teacherId": { "type": "string", "description": "User ID of the teacher" },
+        "date": { "type": "string", "format": "date", "description": "Date of visit (YYYY-MM-DD)" },
+        "subjects": { "type": "array", "items": { "type": "string" }, "description": "Subjects taught" },
+        "status": { "type": "string", "enum": ["confirmed", "en-route", "not-marked"], "description": "Status of the visit" },
+        "notes": { "type": "string", "description": "Optional notes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["centerId", "teacherId", "date", "subjects", "status", "createdAt"]
+    },
+    "TestMark": {
+      "title": "Test Mark",
+      "description": "Marks obtained by a student in a test.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "description": "ID of the student" },
+        "centerId": { "type": "string", "description": "ID of the center" },
+        "testName": { "type": "string", "description": "Name of the test (e.g., 'Term 1')" },
+        "marks": { "type": "object", "description": "Map of subject to score (e.g., {'Science': 85, 'Maths': 70})" },
+        "enteredBy": { "type": "string", "description": "User ID of the CIC who entered the marks" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["studentId", "centerId", "testName", "marks", "enteredBy", "createdAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "An upcoming or past event.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the event" },
+        "date": { "type": "string", "format": "date-time", "description": "Date and time of the event" },
+        "location": { "type": "string", "description": "Location of the event" },
+        "description": { "type": "string", "description": "Description of the event" },
+        "ticketPrice": { "type": "number", "description": "Starting price of tickets" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["title", "date", "location", "description", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A product sold in the shop.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the product" },
+        "category": { "type": "string", "description": "Category (e.g., 'Apparel', 'Accessories')" },
+        "price": { "type": "number", "description": "Price in LKR" },
+        "image": { "type": "string", "description": "URL or emoji representing the product" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["name", "category", "price", "image", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user profiles."
+    },
+    "centers/{centerId}": {
+      "schema": { "$ref": "#/entities/Center" },
+      "description": "Stores center details."
+    },
+    "students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Stores student details."
+    },
+    "attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/Attendance" },
+      "description": "Stores attendance records."
+    },
+    "teacher_visits/{visitId}": {
+      "schema": { "$ref": "#/entities/TeacherVisit" },
+      "description": "Stores teacher visit logs."
+    },
+    "test_marks/{markId}": {
+      "schema": { "$ref": "#/entities/TestMark" },
+      "description": "Stores student test marks."
+    },
+    "events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Stores event details."
+    },
+    "products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Stores product details."
+    }
+  }
+}
